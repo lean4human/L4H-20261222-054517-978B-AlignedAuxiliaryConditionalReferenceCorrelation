@@ -60,5 +60,3 @@ theorem wishpool_solution : wishpool_target_prop := by
       simp [ha]
     · simp
   simp_rw [collapse, ← Finset.sum_mul, htr, one_mul]
-
-#print axioms wishpool_solution
