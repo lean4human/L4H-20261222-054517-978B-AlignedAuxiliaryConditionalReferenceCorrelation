@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A missing negative sector leaves just the positive diagonal after the cross condition.",
+      "clause": "alice",
+      "conclusion": "The four terms reproduce the first operator in E1 for the stated algebraic implication.",
+      "definitions": "The two diagonal terms use entrywise conjugation in the negative sector. The last term reverses both index pairs before conjugating.",
+      "dependencies": "Theorem 3 on page 6 gives the underlying form in Equation 8.",
+      "hypotheses": "The arbitrary reference cross matrix includes the rank one matrix of E1 as a specialization.",
+      "nonvacuity": "A one dimensional positive sector and zero cross matrix satisfy this form.",
+      "quantifiers": "Every pair of reference indices and auxiliary indices is included for the first party.",
+      "scope_and_credit": "The paper supplies a physical specialization. The bilingual presentation identifies the algebraic calculation separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An entirely negative second sector selects only the conjugated effect.",
+      "clause": "bob",
+      "conclusion": "The second factor forces equal auxiliary indices and selects the proper reference entry.",
+      "definitions": "The sign projectors are diagonal delta functions in the chosen basis.",
+      "dependencies": "Page 6 Equation 10 and the second part of E1 give this specialization.",
+      "hypotheses": "Only the two conjugate diagonal blocks are used. The independence premise upstream explains why.",
+      "nonvacuity": "The identity reference matrix gives a nonzero allowed example.",
+      "quantifiers": "The second finite index type and its sign function are independent of the first.",
+      "scope_and_credit": "The restriction on the number of outcomes belongs to the derivation of this form in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coherences between the two matched sectors are allowed at this stage.",
+      "clause": "support",
+      "conclusion": "The surviving matrix elements have aligned signs on both sides as required after E2.",
+      "definitions": "The disjunction excludes a mismatch on either side of a matrix element.",
+      "dependencies": "Equation C11 on page 19 concerns the vector. The text following E2 explicitly gives the conditional support.",
+      "hypotheses": "The diagonal sum is one. Positivity is unnecessary in the stated calculation.",
+      "nonvacuity": "A point mass on any aligned basis pair is admissible. Empty support contradicts trace one.",
+      "quantifiers": "All four row and column labels of the auxiliary matrix are tested.",
+      "scope_and_credit": "Both languages state this support as input. No inference about an arbitrary conditioning operation is needed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different labels in a single sector must also give zero, beyond the ordinary diagonal.",
+      "clause": "cross",
+      "conclusion": "The second diagonal factor and the two support tests force equal first party signs. Both cross terms therefore vanish.",
+      "definitions": "The adjoint uses the conjugate at the exchanged indices, so the same zero applies.",
+      "dependencies": "The step after E2 uses precisely this cancellation on the aligned support.",
+      "hypotheses": "The one directional map in Equation 9 has this property even though the property also allows the reverse direction.",
+      "nonvacuity": "Two opposite signs admit a nonzero map from the negative to the positive basis vector.",
+      "quantifiers": "All first party auxiliary pairs of equal sign have zero cross entry.",
+      "scope_and_credit": "The formulation states the sufficient zero condition explicitly and covers the source operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An auxiliary state supported entirely on the negative sector still gives the reference by exchanging the two finite sums.",
+      "clause": "reference",
+      "conclusion": "After the cross terms vanish both auxiliary labels are diagonal. Each sign contributes the same reference sum and the trace multiplies it by one.",
+      "definitions": "The two Bell pairs have four equal amplitudes of one half. The contraction uses identical reference index pairs and reversed auxiliary density indices.",
+      "dependencies": "This derives E3 by the E2 expansion with no extra independence between auxiliary signs.",
+      "hypotheses": "No restriction to real effects is needed since simultaneous conjugation exchanges the summed indices by Hermiticity.",
+      "nonvacuity": "With both effects identity and a single aligned pair of mass one each correlation equals one.",
+      "quantifiers": "Each normalized conditional input and both Hermitian reference matrices are universally quantified.",
+      "scope_and_credit": "Bhaumik, Abhijith S, Shaji and Saha are credited for the calculation. The point isolates the normal form implication of Lemma 2 and does not claim a derivation of self testing from experimental data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0686da2d8c297a9656825e8b366cec85031e6935f6846c5f8f6679007500589",
+  "repository": "lean4human/L4H-20261222-054517-978B-AlignedAuxiliaryConditionalReferenceCorrelation",
+  "reviewer_operation": "site-review-ZkOx9tImQvUj-_gbRv1fsVH5hVx70Rv88pEsF-Wc-V8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four terms reproduce the first operator in E1 for the stated algebraic implication. The second factor forces equal auxiliary indices and selects the proper reference entry. The surviving matrix elements have aligned signs on both sides as required after E2. The second diagonal factor and the two support tests force equal first party signs. Both cross terms therefore vanish. After the cross terms vanish both auxiliary labels are diagonal. Each sign contributes the same reference sum and the trace multiplies it by one.",
+  "source_digest": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
+  "target_id": "proposition"
+}
