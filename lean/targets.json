@@ -9,5 +9,36 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-054517-978B-AlignedAuxiliaryConditionalReferenceCorrelation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f",
+      "source": {
+        "revision": "e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+        "path": "README.md",
+        "sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
+        "authors": [
+          "Barnik Bhaumik",
+          "Abhijith S",
+          "Anil Shaji",
+          "Debashis Saha"
+        ],
+        "locator": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
+        "prior_credit": "Bhaumik, Abhijith, Shaji and Saha prove the conditional correlation identity in Appendix E, building on their Theorem 3 and Equation C11. The independent formalization uses the same operator forms and proves cancellation directly entry by entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Assume the two measurement operators have the auxiliary-sector forms of Equation E1, the shared reference state is the two-Bell-pair state, and the normalized conditional auxiliary state is supported on the sum of the two matching-sign sectors as in Equation C11. Assume Alice’s cross-sector operator has zero same-sign entries. Then the conditional joint correlation equals the corresponding reference correlation, as in Equation E3, for arbitrary finite auxiliary dimensions and Hermitian reference effects.",
+          "title": "Conditional reference correlations in the aligned auxiliary normal form",
+          "value": "This is the conditional normal-form identity proved in the displayed calculation E1–E3, using the aligned support of C11. The target states those inputs explicitly in sign eigenbases. The independent Lean proof also handles normalized matrices without using positivity. Deriving the normal form from the observed statistics belongs to the earlier self-testing theorems."
+        },
+        "zh": {
+          "statement": "设两个测量算子具有式 E1 的辅助符号扇区形式，共享参考态为两对 Bell 态，且归一化条件辅助态按式 C11 支撑于两个同符号扇区的直和。设 Alice 的跨扇区算子同符号矩阵元为零。则对任意有限辅助维数与厄米参考效应，条件联合相关性等于式 E3 的对应参考相关性。",
+          "title": "同符号辅助正规形式下的条件参考相关性",
+          "value": "这是原文式 E1 至 E3 的条件正规形式等式，使用式 C11 的同符号支撑。Lean 在符号本征基中显式表述这些前提，并独立核验求和消去。"
+        }
+      }
+    }
+  }
 }
