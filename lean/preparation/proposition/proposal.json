@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the POVM elements of Alice",
+      "id": "alice",
+      "lean_fragment": "def aeAlice",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_b = m_b ⊗ B′_+ + m_b^* ⊗ B′_-",
+      "id": "bob",
+      "lean_fragment": "def aeBob",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is supported on",
+      "id": "support",
+      "lean_fragment": "(∀ a b a' b', (α a ≠ β b ∨ α a' ≠ β b') → ρ (a, b) (a', b') = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maps A′_- into A′_+",
+      "id": "cross",
+      "lean_fragment": "(∀ a a', α a = α a' → K a a' = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "coincides with the corresponding reference correlation",
+      "id": "reference",
+      "lean_fragment": "aeConditional α β ρ n m R K = aeReference n m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+  "reading": {
+    "en": {
+      "contribution": "The independent finite-dimensional proof uses the sign-diagonal form of Bob’s operator and the auxiliary support to eliminate all cross-sector and mismatched-sign terms. The simultaneous conjugation identity for Hermitian reference matrices then yields the same reference correlation in both sectors.",
+      "credit": "Bhaumik, Abhijith, Shaji and Saha prove the conditional correlation identity in Appendix E, building on their Theorem 3 and Equation C11. The independent formalization uses the same operator forms and proves cancellation directly entry by entry.",
+      "motivation": "This is the conditional normal-form identity proved in the displayed calculation E1–E3, using the aligned support of C11. The target states those inputs explicitly in sign eigenbases. The independent Lean proof also handles normalized matrices without using positivity. Deriving the normal form from the observed statistics belongs to the earlier self-testing theorems.",
+      "statement": "Assume the two measurement operators have the auxiliary-sector forms of Equation E1, the shared reference state is the two-Bell-pair state, and the normalized conditional auxiliary state is supported on the sum of the two matching-sign sectors as in Equation C11. Assume Alice’s cross-sector operator has zero same-sign entries. Then the conditional joint correlation equals the corresponding reference correlation, as in Equation E3, for arbitrary finite auxiliary dimensions and Hermitian reference effects.",
+      "title": "Conditional reference correlations in the aligned auxiliary normal form"
+    },
+    "zh": {
+      "contribution": "独立有限维证明使用 Bob 的符号对角形式和辅助支撑，消去所有跨扇区项及符号不匹配项，再证明厄米参考矩阵同时逐项共轭不改变参考相关性。",
+      "credit": "原文作者在附录 E 中基于定理 3 和式 C11 证明条件相关性等式。此次独立形式化通过矩阵元逐项消去完成。",
+      "motivation": "这是原文式 E1 至 E3 的条件正规形式等式，使用式 C11 的同符号支撑。Lean 在符号本征基中显式表述这些前提，并独立核验求和消去。",
+      "statement": "设两个测量算子具有式 E1 的辅助符号扇区形式，共享参考态为两对 Bell 态，且归一化条件辅助态按式 C11 支撑于两个同符号扇区的直和。设 Alice 的跨扇区算子同符号矩阵元为零。则对任意有限辅助维数与厄米参考效应，条件联合相关性等于式 E3 的对应参考相关性。",
+      "title": "同符号辅助正规形式下的条件参考相关性"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-054517-978B-AlignedAuxiliaryConditionalReferenceCorrelation",
+  "review_scope": {
+    "boundary_cases": "There may be only one populated aligned sector, or both sectors may occur with arbitrary weights and coherence. Any finite auxiliary dimensions are covered, and trace normalization excludes an empty total auxiliary space. The identity allows complex reference effects.",
+    "correspondence": {
+      "conclusion": "Assume the two measurement operators have the auxiliary-sector forms of Equation E1, the shared reference state is the two-Bell-pair state, and the normalized conditional auxiliary state is supported on the sum of the two matching-sign sectors as in Equation C11. Assume Alice’s cross-sector operator has zero same-sign entries. Then the conditional joint correlation equals the corresponding reference correlation, as in Equation E3, for arbitrary finite auxiliary dimensions and Hermitian reference effects.",
+      "correspondence": "This is the conditional normal-form identity proved in the displayed calculation E1–E3, using the aligned support of C11. The target states those inputs explicitly in sign eigenbases. The independent Lean proof also handles normalized matrices without using positivity. Deriving the normal form from the observed statistics belongs to the earlier self-testing theorems.",
+      "definitions": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+      "hypotheses": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+      "reviewer": "site-review-ZkOx9tImQvUj-_gbRv1fsVH5hVx70Rv88pEsF-Wc-V8",
+      "scope": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
+      "source_statement": "The normal-form calculation in E1–E3 gives equality of conditional and reference correlations under the aligned support condition."
+    },
+    "dependencies": "Mathlib finite sums, complex arithmetic and matrices. The self-testing normal form and supports used in the source are stated as hypotheses. No earlier self-test is asserted as part of this target.",
+    "domains": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+    "nonvacuity": "Take a coherent auxiliary vector supported on the two matching-sign product basis vectors with equal probability, cross-sector matrix element one third, and conjugate rank-one effects from the reference vectors proportional to the first standard basis vector plus i times the second. Both correlations are one quarter, checked by exact rational arithmetic.",
+    "preparer": "site-publication-e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+    "reviewer": "site-review-ZkOx9tImQvUj-_gbRv1fsVH5hVx70Rv88pEsF-Wc-V8",
+    "source_sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
+    "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Barnik Bhaumik",
+      "Abhijith S",
+      "Anil Shaji",
+      "Debashis Saha"
+    ],
+    "locator": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
+    "path": "README.md",
+    "prior_credit": "Bhaumik, Abhijith, Shaji and Saha prove the conditional correlation identity in Appendix E, building on their Theorem 3 and Equation C11. The independent formalization uses the same operator forms and proves cancellation directly entry by entry.",
+    "revision": "e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+    "sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0"
+  },
+  "source_digest": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
+  "sources": {
+    "README.md": {
+      "sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nabbrev AERef := Matrix (Fin 4) (Fin 4) ℂ\n\n/-- The Hermitian condition in the reference basis. -/\ndef aeHermitian (n : AERef) : Prop :=\n  ∀ i j, star (n i j) = n j i\n\n/-- The reference expectation on two Bell pairs, with a factor of one quarter. -/\nnoncomputable def aeReference (n m : AERef) : ℂ :=\n  (1 / 4 : ℂ) * ∑ i, ∑ j, n i j * m i j\n\n/-- The diagonal plus-sector and minus-sector projectors in an eigenbasis,\n    together with the cross-sector terms of Eq. E1. -/\ndef aeAlice {A : Type} [DecidableEq A] (α : A → Bool)\n    (n R : AERef) (K : Matrix A A ℂ) (i j : Fin 4) (a a' : A) : ℂ :=\n  n i j * (if a = a' ∧ α a = true then 1 else 0) +\n  star (n i j) * (if a = a' ∧ α a = false then 1 else 0) +\n  R i j * K a a' + star (R j i) * star (K a' a)\n\n/-- The second party has no cross-sector term in Eq. E1. -/\ndef aeBob {B : Type} [DecidableEq B] (β : B → Bool)\n    (m : AERef) (i j : Fin 4) (b b' : B) : ℂ :=\n  m i j * (if b = b' ∧ β b = true then 1 else 0) +\n  star (m i j) * (if b = b' ∧ β b = false then 1 else 0)\n\n/-- The conditional expectation on the two Bell pairs and a normalized\n    auxiliary density matrix, using Eq. E1 and the Bell trace identity. -/\nnoncomputable def aeConditional {A B : Type} [Fintype A] [Fintype B]\n    [DecidableEq A] [DecidableEq B] (α : A → Bool) (β : B → Bool)\n    (ρ : Matrix (A × B) (A × B) ℂ)\n    (n m R : AERef) (K : Matrix A A ℂ) : ℂ :=\n  (1 / 4 : ℂ) * ∑ a, ∑ b, ∑ a', ∑ b',\n    ρ (a', b') (a, b) * ∑ i, ∑ j, aeAlice α n R K i j a a' * aeBob β m i j b b'\n\n/-- Eq. E3 after the stated normal form and the aligned-support premise.\n    The auxiliary signs are expressed in eigenbases. The identity is linear\n    in each normalized auxiliary state, including mixed states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A B : Type) [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]\n    (α : A → Bool) (β : B → Bool) (ρ : Matrix (A × B) (A × B) ℂ)\n    (n m R : AERef) (K : Matrix A A ℂ),\n    aeHermitian n → aeHermitian m →\n    (∑ a, ∑ b, ρ (a, b) (a, b)) = 1 →\n    (∀ a b a' b', (α a ≠ β b ∨ α a' ≠ β b') → ρ (a, b) (a', b') = 0) →\n    (∀ a a', α a = α a' → K a a' = 0) →\n      aeConditional α β ρ n m R K = aeReference n m\n",
+    "state": "preparing",
+    "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f"
+  },
+  "target_id": "proposition"
+}
