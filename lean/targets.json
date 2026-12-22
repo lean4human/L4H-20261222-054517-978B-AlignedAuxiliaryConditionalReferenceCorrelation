@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f",
-      "source": {
-        "revision": "e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
-        "path": "README.md",
-        "sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
-        "authors": [
-          "Barnik Bhaumik",
-          "Abhijith S",
-          "Anil Shaji",
-          "Debashis Saha"
-        ],
-        "locator": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
-        "prior_credit": "Bhaumik, Abhijith, Shaji and Saha prove the conditional correlation identity in Appendix E, building on their Theorem 3 and Equation C11. The independent formalization uses the same operator forms and proves cancellation directly entry by entry."
-      },
       "reading": {
         "en": {
           "statement": "Assume the two measurement operators have the auxiliary-sector forms of Equation E1, the shared reference state is the two-Bell-pair state, and the normalized conditional auxiliary state is supported on the sum of the two matching-sign sectors as in Equation C11. Assume Alice’s cross-sector operator has zero same-sign entries. Then the conditional joint correlation equals the corresponding reference correlation, as in Equation E3, for arbitrary finite auxiliary dimensions and Hermitian reference effects.",
@@ -38,7 +23,46 @@
           "title": "同符号辅助正规形式下的条件参考相关性",
           "value": "这是原文式 E1 至 E3 的条件正规形式等式，使用式 C11 的同符号支撑。Lean 在符号本征基中显式表述这些前提，并独立核验求和消去。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "There may be only one populated aligned sector, or both sectors may occur with arbitrary weights and coherence. Any finite auxiliary dimensions are covered, and trace normalization excludes an empty total auxiliary space. The identity allows complex reference effects.",
+        "correspondence": {
+          "conclusion": "Assume the two measurement operators have the auxiliary-sector forms of Equation E1, the shared reference state is the two-Bell-pair state, and the normalized conditional auxiliary state is supported on the sum of the two matching-sign sectors as in Equation C11. Assume Alice’s cross-sector operator has zero same-sign entries. Then the conditional joint correlation equals the corresponding reference correlation, as in Equation E3, for arbitrary finite auxiliary dimensions and Hermitian reference effects.",
+          "correspondence": "This is the conditional normal-form identity proved in the displayed calculation E1–E3, using the aligned support of C11. The target states those inputs explicitly in sign eigenbases. The independent Lean proof also handles normalized matrices without using positivity. Deriving the normal form from the observed statistics belongs to the earlier self-testing theorems.",
+          "definitions": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+          "hypotheses": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+          "reviewer": "site-review-ZkOx9tImQvUj-_gbRv1fsVH5hVx70Rv88pEsF-Wc-V8",
+          "scope": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
+          "source_statement": "The normal-form calculation in E1–E3 gives equality of conditional and reference correlations under the aligned support condition."
+        },
+        "dependencies": "Mathlib finite sums, complex arithmetic and matrices. The self-testing normal form and supports used in the source are stated as hypotheses. No earlier self-test is asserted as part of this target.",
+        "domains": "Use eigenbases for the two auxiliary sign operators. The reference effects are Hermitian four by four matrices. Alice’s normal form has both diagonal sign-projector terms and the cross-sector operator and its adjoint. Bob’s normal form has only the two diagonal sign-projector terms. The conditional auxiliary matrix has trace one and entries zero whenever either of its two basis labels has mismatched Alice and Bob signs. Alice’s cross-sector operator vanishes between auxiliary labels with equal signs. This algebraic implication also applies to mixed auxiliary density matrices. The derivation of the normal form and support from observed self-testing statistics uses the preceding theorems of the source.",
+        "evidence": {
+          "audit_sha256": "2525add9f4018f397072576e53d2a1856f92430a6c27250525d315c7c6a3faa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0686da2d8c297a9656825e8b366cec85031e6935f6846c5f8f6679007500589"
+        },
+        "nonvacuity": "Take a coherent auxiliary vector supported on the two matching-sign product basis vectors with equal probability, cross-sector matrix element one third, and conjugate rank-one effects from the reference vectors proportional to the first standard basis vector plus i times the second. Both correlations are one quarter, checked by exact rational arithmetic.",
+        "preparer": "site-publication-e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+        "reviewer": "site-review-ZkOx9tImQvUj-_gbRv1fsVH5hVx70Rv88pEsF-Wc-V8",
+        "source_sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0",
+        "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f"
+      },
+      "source": {
+        "authors": [
+          "Barnik Bhaumik",
+          "Abhijith S",
+          "Anil Shaji",
+          "Debashis Saha"
+        ],
+        "locator": "Pages 21–22, Appendix E, Lemma 2 proof, Equations E1–E3",
+        "path": "README.md",
+        "prior_credit": "Bhaumik, Abhijith, Shaji and Saha prove the conditional correlation identity in Appendix E, building on their Theorem 3 and Equation C11. The independent formalization uses the same operator forms and proves cancellation directly entry by entry.",
+        "revision": "e2687954af5b114d9cdbb7a59e93d6aeb37016d2",
+        "sha256": "4eb5b402a2cbcc824e3d914e6ad7b76b8cc9f8b61ff5fa433bad9fd9148d17a0"
+      },
+      "state": "ready",
+      "target_digest": "955b84db9f01c53808c1d8ad49774798cb7759acaccdf98ad8e891073a99b11f"
     }
   }
 }
